@@ -15,7 +15,7 @@ const errorHandler = (err, req, res, next) => {
   }
 
   // Production: sanitize error before sending
-  let error = { ...err, message: err.message, name: err.name };
+  let error = err;
 
   // Mongoose bad ObjectId
   if (err.name === 'CastError') {
