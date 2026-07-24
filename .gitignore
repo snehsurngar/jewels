@@ -1,0 +1,15 @@
+# Node.js
+**/node_modules/
+**/dist/
+**/build/
+.DS_Store
+*.log
+
+# Environment secrets (CRITICAL)
+**/.env
+**/.env.local
+**/.env.production
+**/.env.development
+
+# Uploads / temp files
+**/uploads/
