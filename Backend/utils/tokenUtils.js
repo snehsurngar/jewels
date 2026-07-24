@@ -29,24 +29,29 @@ const generateRefreshToken = (adminId) => {
 
 /**
  * Set HttpOnly secure cookies for both tokens
+ * Supports cross-origin deployment (Vercel frontend + Render backend)
  */
 const setCookies = (res, accessToken, refreshToken) => {
   const isProduction = process.env.NODE_ENV === 'production';
 
-  // Access token cookie (15 minutes)
-  res.cookie('accessToken', accessToken, {
+  // In production with separate domains (Vercel + Render),
+  // we MUST use sameSite: 'none' + secure: true for cross-origin cookies
+  const cookieOptions = {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'strict' : 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
+  };
+
+  // Access token cookie (15 minutes)
+  res.cookie('accessToken', accessToken, {
+    ...cookieOptions,
     maxAge: 15 * 60 * 1000, // 15 minutes
     path: '/',
   });
 
   // Refresh token cookie (7 days)
   res.cookie('refreshToken', refreshToken, {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'strict' : 'lax',
+    ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     path: '/api/auth', // Only sent to auth routes
   });
@@ -58,19 +63,20 @@ const setCookies = (res, accessToken, refreshToken) => {
 const clearCookies = (res) => {
   const isProduction = process.env.NODE_ENV === 'production';
 
-  res.cookie('accessToken', '', {
+  const cookieOptions = {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'strict' : 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
     maxAge: 0,
+  };
+
+  res.cookie('accessToken', '', {
+    ...cookieOptions,
     path: '/',
   });
 
   res.cookie('refreshToken', '', {
-    httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? 'strict' : 'lax',
-    maxAge: 0,
+    ...cookieOptions,
     path: '/api/auth',
   });
 };
