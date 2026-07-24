@@ -104,6 +104,15 @@ if (process.env.NODE_ENV === 'development') {
 // HEALTH CHECK
 // ============================================
 
+app.get('/', (req, res) => {
+  res.status(200).json({
+    status: 'success',
+    message: 'Jewellery Store API is running',
+    version: '1.0.0',
+    health: '/api/health',
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'success',
