@@ -9,8 +9,11 @@ const AppError = require('../utils/AppError');
 
 const auth = async (req, res, next) => {
   try {
-    // Get token from HttpOnly cookie
-    const token = req.cookies.accessToken;
+    // Get token from HttpOnly cookie or Authorization header
+    const authHeader = req.headers.authorization;
+    const token =
+      req.cookies.accessToken ||
+      (authHeader && authHeader.startsWith('Bearer ') ? authHeader.split(' ')[1] : null);
 
     if (!token) {
       return next(new AppError('Authentication required. Please log in.', 401));

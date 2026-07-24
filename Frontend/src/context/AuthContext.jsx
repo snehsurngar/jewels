@@ -28,6 +28,9 @@ export const AuthProvider = ({ children }) => {
   const login = async (credentials) => {
     const response = await authService.login(credentials);
     const data = response.data;
+    if (data.data?.token) {
+      localStorage.setItem('adminToken', data.data.token);
+    }
     if (!data.requires2FA && data.data?.admin) {
       setAdmin(data.data.admin);
     }
@@ -36,6 +39,9 @@ export const AuthProvider = ({ children }) => {
 
   const verify2FA = async (data) => {
     const response = await authService.verify2FA(data);
+    if (response.data?.data?.token) {
+      localStorage.setItem('adminToken', response.data.data.token);
+    }
     if (response.data?.data?.admin) {
       setAdmin(response.data.data.admin);
     }
@@ -48,6 +54,7 @@ export const AuthProvider = ({ children }) => {
     } catch (error) {
       console.error('Logout error:', error);
     } finally {
+      localStorage.removeItem('adminToken');
       setAdmin(null);
     }
   };

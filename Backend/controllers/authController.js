@@ -101,6 +101,7 @@ exports.login = async (req, res, next) => {
       needsSetup2FA: true,
       message: 'Login successful. Please set up 2FA for enhanced security.',
       data: {
+        token: accessToken,
         admin: {
           id: admin._id,
           email: admin.email,
@@ -185,6 +186,7 @@ exports.verify2FA = async (req, res, next) => {
       status: 'success',
       message: 'Login successful.',
       data: {
+        token: accessToken,
         admin: {
           id: admin._id,
           email: admin.email,
