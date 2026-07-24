@@ -20,7 +20,7 @@ const categories = [
   },
   {
     name: 'Bangles',
-    image: 'https://images.unsplash.com/photo-1611591475155-4284fa289354?auto=format&fit=crop&q=80&w=600',
+    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=600',
     subtitle: 'Kadas & Designer Bangles',
   },
 ];
