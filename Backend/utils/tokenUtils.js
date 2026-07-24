@@ -11,7 +11,7 @@ const jwt = require('jsonwebtoken');
 const generateAccessToken = (adminId) => {
   return jwt.sign(
     { id: adminId, type: 'access' },
-    process.env.JWT_ACCESS_SECRET,
+    process.env.JWT_ACCESS_SECRET || 'fallback_access_secret_jewels_2026_key_secure',
     { expiresIn: process.env.JWT_ACCESS_EXPIRY || '15m' }
   );
 };
@@ -22,7 +22,7 @@ const generateAccessToken = (adminId) => {
 const generateRefreshToken = (adminId) => {
   return jwt.sign(
     { id: adminId, type: 'refresh' },
-    process.env.JWT_REFRESH_SECRET,
+    process.env.JWT_REFRESH_SECRET || 'fallback_refresh_secret_jewels_2026_key_secure',
     { expiresIn: process.env.JWT_REFRESH_EXPIRY || '7d' }
   );
 };

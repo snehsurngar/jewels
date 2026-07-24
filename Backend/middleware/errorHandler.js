@@ -67,19 +67,14 @@ const sendDevError = (err, res) => {
  * Production error response (no sensitive data)
  */
 const sendProdError = (err, res) => {
-  // Operational errors: safe to send to client
-  if (err.isOperational) {
-    return res.status(err.statusCode).json({
-      status: err.status,
-      message: err.message,
-    });
-  }
+  const statusCode = err.statusCode || 500;
+  const status = err.status || 'error';
+  const message = err.message || 'Something went wrong. Please try again later.';
 
-  // Programming/unknown errors: don't leak details
   console.error('ERROR 💥:', err);
-  res.status(500).json({
-    status: 'error',
-    message: 'Something went wrong. Please try again later.',
+  res.status(statusCode).json({
+    status,
+    message,
   });
 };
 
