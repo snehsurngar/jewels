@@ -53,7 +53,7 @@ const setCookies = (res, accessToken, refreshToken) => {
   res.cookie('refreshToken', refreshToken, {
     ...cookieOptions,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-    path: '/api/auth', // Only sent to auth routes
+    path: '/',
   });
 };
 
@@ -68,17 +68,11 @@ const clearCookies = (res) => {
     secure: isProduction,
     sameSite: isProduction ? 'none' : 'lax',
     maxAge: 0,
+    path: '/',
   };
 
-  res.cookie('accessToken', '', {
-    ...cookieOptions,
-    path: '/',
-  });
-
-  res.cookie('refreshToken', '', {
-    ...cookieOptions,
-    path: '/api/auth',
-  });
+  res.cookie('accessToken', '', cookieOptions);
+  res.cookie('refreshToken', '', cookieOptions);
 };
 
 module.exports = {
