@@ -9,6 +9,8 @@ const mongoose = require('mongoose');
 const app = require('./app');
 const connectDB = require('./config/db');
 
+const Admin = require('./models/Admin');
+
 const PORT = process.env.PORT || 5000;
 
 // Handle uncaught exceptions
@@ -18,8 +20,24 @@ process.on('uncaughtException', (err) => {
   process.exit(1);
 });
 
+// Auto-seed admin if missing
+const autoSeedAdmin = async () => {
+  try {
+    const existingAdmin = await Admin.findOne({ role: 'admin' });
+    if (!existingAdmin) {
+      const email = process.env.ADMIN_EMAIL || 'admin@jewels.com';
+      const password = process.env.ADMIN_PASSWORD || 'Admin@Jewels2026!Secure';
+      await Admin.create({ email, password, role: 'admin' });
+      console.log('✅ Auto-seeded initial Admin account:', email);
+    }
+  } catch (err) {
+    console.error('⚠️ Auto-seed admin failed:', err.message);
+  }
+};
+
 // Connect to database and start server
-connectDB().then(() => {
+connectDB().then(async () => {
+  await autoSeedAdmin();
   const server = app.listen(PORT, () => {
     console.log(`\n🚀 Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
     console.log(`📡 API available at http://localhost:${PORT}/api`);
